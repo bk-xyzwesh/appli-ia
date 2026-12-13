@@ -1,0 +1,11 @@
+Question 1 : Le modèle téléchargé n'apparaît pas dans le dépôt. Où est-il stocké et pourquoi ?
+
+Le modèle est stocké dans le volume Docker ollama-data. Il n'apparaît pas dans Git car il est volumineux et qu'il n'est pas nécessaire de le versionner avec le code source.
+
+Question 2 : Pourquoi mettre .env dans .gitignore ?
+
+Le fichier .env peut contenir des informations sensibles comme des mots de passe ou des clés privées. Il faut éviter de les publier sur Git.
+
+Question 3 : Quel avantage y a-t-il à faire un commit par amélioration ?
+
+Cela permet de mieux suivre les modifications, de comprendre l'évolution du projet et de revenir facilement à une version précédente.
