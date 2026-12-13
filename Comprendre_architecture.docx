@@ -1,0 +1,27 @@
+1. Quel conteneur contient le modèle d’IA ? Que fait l’autre ?
+
+Le conteneur ollama contient le modèle d’intelligence artificielle. Le conteneur web affiche l’interface Streamlit et envoie les questions à Ollama.
+
+2. Pourquoi utilise-t-on http://ollama:11434 et non localhost ?
+
+On utilise ollama parce que c’est le nom du service Docker. localhost désigne le conteneur dans lequel on se trouve, donc ici le conteneur web, et non Ollama.
+
+3. Qu’est-ce qui change quand on ajoute 11434:11434 ? Pourquoi ne pas exposer ce port sur un serveur accessible à d’autres ?
+
+Le port 11434 devient accessible depuis mon ordinateur. Cela permet de communiquer directement avec Ollama. Il vaut mieux ne pas exposer ce port publiquement pour éviter que des personnes non autorisées utilisent le service.
+
+4. Quelle est la différence entre docker compose down et docker compose down -v ?
+
+Avec docker compose down, les conteneurs sont supprimés, mais le modèle reste enregistré dans le volume. Avec docker compose down -v, le volume est aussi supprimé, donc le modèle est effacé.
+
+5. D’où vient l’erreur affichée avant le téléchargement du modèle ?
+
+L’erreur vient du fait que le modèle n’est pas encore téléchargé. L’application essaie de récupérer une réponse qui n’existe pas encore, ce qui provoque une erreur.
+
+6. Que se passerait-il si l’application envoyait seulement la dernière question ?
+
+L’IA ne connaîtrait plus les questions précédentes. Elle pourrait donc perdre le contexte de la conversation et ne pas comprendre certaines questions.
+
+7. Est-ce que depends_on garantit qu’Ollama est prêt à répondre ?
+
+Non. depends_on garantit seulement que le conteneur Ollama démarre avant le conteneur web. Il ne garantit pas qu’Ollama est déjà prêt à recevoir des questions.
